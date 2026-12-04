@@ -1,0 +1,174 @@
+﻿@model List<TaxInvoiceGenerator.Models.Invoice>
+
+@{
+    ViewData["Title"] = "Invoice History";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Invoice Management</h2>
+            <p class="text-muted mb-0">View and manage all your invoices</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-dark">
+            + Create New Invoice
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Invoice History
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Index" method="get" class="mb-4">
+                <div class="row g-2">
+
+                    <div class="col-md-5">
+                        <input type="text"
+                               name="searchString"
+                               value="@ViewBag.SearchString"
+                               class="form-control"
+                               placeholder="Search invoice number or customer name..." />
+                    </div>
+
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-dark">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+
+                    <div class="col-auto">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Clear
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+
+            @if (Model != null && Model.Count > 0)
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Invoice No.</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Subtotal</th>
+                                <th>GST</th>
+                                <th>Grand Total</th>
+                                <th>Payment Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var invoice in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>@invoice.InvoiceNumber</strong>
+                                    </td>
+
+                                    <td>
+                                        @invoice.InvoiceDate.ToString("dd-MM-yyyy")
+                                    </td>
+
+                                    <td>
+                                        @invoice.Customer?.CustomerName
+                                    </td>
+
+                                    <td>
+                                        ₹@invoice.SubTotal.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        ₹@((invoice.CGSTAmount +
+                                                                        invoice.SGSTAmount +
+                                                                        invoice.IGSTAmount).ToString("N2"))
+                            </td>
+
+                                    <td>
+                                        <strong>
+                                            ₹@invoice.GrandTotal.ToString("N2")
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                @if (invoice.PaymentStatus == "Paid")
+                                        {
+                                            <span class="badge bg-success">Paid</span>
+                                        }
+                                        else if (invoice.PaymentStatus == "Partial")
+                                        {
+                                            <span class="badge bg-warning text-dark">Partial</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Unpaid</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-2">
+
+                                            <a asp-action="Details"
+                                               asp-route-id="@invoice.Id"
+                                               class="btn btn-dark btn-sm">
+                                                View
+                                            </a>
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@invoice.Id"
+                                               class="btn btn-outline-primary btn-sm">
+                                                Edit
+                                            </a>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <h5>No invoices found</h5>
+
+                    <p class="text-muted">
+                        Create your first invoice to see it here.
+                    </p>
+
+                    <a asp-action="Create" class="btn btn-dark">
+                        Create Invoice
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

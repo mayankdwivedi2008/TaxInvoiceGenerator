@@ -1,0 +1,58 @@
+﻿@model TaxInvoiceGenerator.Models.Product
+
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0 mx-auto"
+         style="max-width: 650px;">
+
+        <div class="card-body p-4">
+
+            <h3>Delete Product</h3>
+
+            <p class="text-muted">
+                Are you sure you want to delete this product?
+            </p>
+
+            <hr />
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Product Name</dt>
+                <dd class="col-sm-8">@Model.ProductName</dd>
+
+                <dt class="col-sm-4">HSN Code</dt>
+                <dd class="col-sm-8">@Model.HSNCode</dd>
+
+                <dt class="col-sm-4">Price</dt>
+                <dd class="col-sm-8">₹@Model.Price.ToString("N2")</dd>
+
+                <dt class="col-sm-4">GST Rate</dt>
+                <dd class="col-sm-8">@Model.GSTPercent%</dd>
+
+            </dl>
+
+            <hr />
+
+            <form asp-action="DeleteConfirmed" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete Product
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

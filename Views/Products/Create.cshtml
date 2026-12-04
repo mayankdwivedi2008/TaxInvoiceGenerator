@@ -1,0 +1,108 @@
+﻿@model TaxInvoiceGenerator.Models.Product
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>Add New Product</h2>
+        <p class="text-muted">Add product details, HSN code and GST rate</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ProductName" class="form-label">
+                            Product Name *
+                        </label>
+
+                        <input asp-for="ProductName"
+                               class="form-control"
+                               placeholder="Enter product name" />
+
+                        <span asp-validation-for="ProductName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="HSNCode" class="form-label">
+                            HSN Code
+                        </label>
+
+                        <input asp-for="HSNCode"
+                               class="form-control"
+                               placeholder="Enter HSN code" />
+
+                        <span asp-validation-for="HSNCode"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Price" class="form-label">
+                            Product Price (₹) *
+                        </label>
+
+                        <input asp-for="Price"
+                               type="number"
+                               step="0.01"
+                               min="0.01"
+                               class="form-control"
+                               placeholder="Enter product price" />
+
+                        <span asp-validation-for="Price"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="GSTPercent" class="form-label">
+                            GST Rate (%) *
+                        </label>
+
+                        <select asp-for="GSTPercent" class="form-select">
+                            <option value="">Select GST Rate</option>
+                            <option value="0">0%</option>
+                            <option value="5">5%</option>
+                            <option value="12">12%</option>
+                            <option value="18">18%</option>
+                            <option value="28">28%</option>
+                        </select>
+
+                        <span asp-validation-for="GSTPercent"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-dark">
+                        Save Product
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Go Back
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,62 @@
+﻿@model TaxInvoiceGenerator.Models.Customer
+
+@{
+    ViewData["Title"] = "Delete Customer";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm mx-auto" style="max-width:650px;">
+
+        <div class="card-body p-4">
+
+            <h3 class="mb-2">Delete Customer</h3>
+
+            <p class="text-muted">
+                Are you sure you want to delete this customer?
+            </p>
+
+            <hr />
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Customer Name</dt>
+                <dd class="col-sm-8">@Model.CustomerName</dd>
+
+                <dt class="col-sm-4">Phone</dt>
+                <dd class="col-sm-8">@Model.Phone</dd>
+
+                <dt class="col-sm-4">Email</dt>
+                <dd class="col-sm-8">@Model.Email</dd>
+
+                <dt class="col-sm-4">GSTIN</dt>
+                <dd class="col-sm-8">@Model.GSTIN</dd>
+
+                <dt class="col-sm-4">State</dt>
+                <dd class="col-sm-8">@Model.State</dd>
+
+                <dt class="col-sm-4">Address</dt>
+                <dd class="col-sm-8">@Model.Address</dd>
+
+            </dl>
+
+            <hr />
+
+            <form asp-action="DeleteConfirmed" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete Customer
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>

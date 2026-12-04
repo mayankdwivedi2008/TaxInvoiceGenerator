@@ -1,0 +1,121 @@
+﻿@model TaxInvoiceGenerator.Models.Customer
+
+@{
+    ViewData["Title"] = "Add Customer";
+}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>Add New Customer</h2>
+        <p class="text-muted">Enter customer details below</p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="CustomerName"
+                               class="form-label">Customer Name *</label>
+
+                        <input asp-for="CustomerName"
+                               class="form-control"
+                               placeholder="Enter customer name" />
+
+                        <span asp-validation-for="CustomerName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Phone"
+                               class="form-label">Phone Number *</label>
+
+                        <input asp-for="Phone"
+                               class="form-control"
+                               placeholder="Enter phone number" />
+
+                        <span asp-validation-for="Phone"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email"
+                               class="form-label">Email</label>
+
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="Enter email address" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="GSTIN"
+                               class="form-label">GSTIN</label>
+
+                        <input asp-for="GSTIN"
+                               class="form-control"
+                               placeholder="Enter GSTIN" />
+
+                        <span asp-validation-for="GSTIN"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="State"
+                               class="form-label">State *</label>
+
+                        <input asp-for="State"
+                               class="form-control"
+                               placeholder="Enter state" />
+
+                        <span asp-validation-for="State"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Address"
+                               class="form-label">Address *</label>
+
+                        <textarea asp-for="Address"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Enter complete address"></textarea>
+
+                        <span asp-validation-for="Address"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-dark">
+                        Save Customer
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Go Back
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

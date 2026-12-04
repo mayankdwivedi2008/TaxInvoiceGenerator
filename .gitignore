@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build files
+bin/
+obj/
+
+# Development settings
+appsettings.Development.json
+
+# User uploaded files
+wwwroot/uploads/
+
+# Database files
+*.mdf
+*.ldf
+*.bak
+
+# Logs
+*.log

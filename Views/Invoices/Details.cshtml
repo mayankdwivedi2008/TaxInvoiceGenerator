@@ -1,0 +1,526 @@
+﻿@model TaxInvoiceGenerator.Models.Invoice
+
+@{
+    ViewData["Title"] = "Invoice Details";
+    var company = ViewBag.Company as TaxInvoiceGenerator.Models.CompanyProfile;
+}
+
+<div class="container mt-4 invoice-page">
+
+    <!-- ACTION BUTTONS -->
+    <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+        <div>
+            <h2 class="fw-bold">Invoice Details</h2>
+            <p class="text-muted mb-0">Tax invoice preview</p>
+        </div>
+
+        <div>
+            <a asp-action="Index" class="btn btn-outline-dark me-2">Go Back</a>
+            <button onclick="window.print()" class="btn btn-dark">
+                <i class="bi bi-printer"></i> Print / Save PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- INVOICE PAPER -->
+    <div class="invoice-paper">
+
+        <!-- SELLER HEADER -->
+        <div class="invoice-header">
+
+            <div class="seller-info">
+
+                @if (!string.IsNullOrWhiteSpace(company?.LogoPath))
+                {
+                    <img src="@company.LogoPath" alt="Company Logo" class="invoice-logo" />
+                }
+
+                <div>
+                    @if (!string.IsNullOrWhiteSpace(company?.CompanyName))
+                    {
+                        <h2 class="company-name">@company.CompanyName</h2>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(company?.Address))
+                    {
+                        <p class="mb-1">@company.Address</p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(company?.City))
+                    {
+                        <p class="mb-1">@company.City</p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(company?.State))
+                    {
+                        <p class="mb-1">State: @company.State</p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(company?.Phone))
+                    {
+                        <p class="mb-1">Phone: @company.Phone</p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(company?.GSTIN))
+                    {
+                        <p class="mb-1">GSTIN: @company.GSTIN</p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(company?.Email))
+                    {
+                        <p class="mb-0">Email: @company.Email</p>
+                    }
+                </div>
+            </div>
+
+            <div class="invoice-heading">
+                <h1>TAX INVOICE</h1>
+                <p class="mb-0">Original for Recipient</p>
+            </div>
+
+        </div>
+
+        <hr class="thick-line" />
+
+        <!-- INVOICE INFORMATION -->
+        <div class="row mb-4">
+            <div class="col-6">
+                <p class="detail-label">Invoice Number</p>
+                <h5 class="fw-bold">@Model.InvoiceNumber</h5>
+            </div>
+
+            <div class="col-6 text-end">
+                <p class="detail-label">Invoice Date</p>
+                <h5 class="fw-bold">@Model.InvoiceDate.ToString("dd-MM-yyyy")</h5>
+            </div>
+        </div>
+
+        <!-- CUSTOMER DETAILS -->
+        <div class="section-heading">BILL TO</div>
+
+        <div class="customer-box mb-4">
+            <h5 class="fw-bold">@Model.Customer?.CustomerName</h5>
+            <p class="mb-1">@Model.Customer?.Address</p>
+            <p class="mb-1">Phone: @Model.Customer?.Phone</p>
+            <p class="mb-1">
+                GSTIN: @(string.IsNullOrWhiteSpace(Model.Customer?.GSTIN)
+                                ? "Not Provided" : Model.Customer.GSTIN)
+            </p>
+            <p class="mb-0">State: @Model.Customer?.State</p>
+        </div>
+
+        <!-- PRODUCT TABLE -->
+        <div class="section-heading">PRODUCT DETAILS</div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered invoice-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Product Description</th>
+                        <th>HSN</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>GST %</th>
+                        <th>Taxable Value</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @{
+                        int count = 1;
+                    }
+
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@count</td>
+                            <td>@item.ProductName</td>
+                            <td>@item.HSNCode</td>
+                            <td>@item.Quantity</td>
+                            <td>₹@item.Rate.ToString("N2")</td>
+                            <td>@item.GSTPercent%</td>
+                            <td>₹@item.TaxableAmount.ToString("N2")</td>
+                            <td>₹@item.TotalAmount.ToString("N2")</td>
+                        </tr>
+
+                        count++;
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAX SUMMARY -->
+        <div class="row justify-content-end mt-4">
+            <div class="col-md-6 col-12">
+
+                <table class="table table-bordered summary-table">
+                    <tr>
+                        <th>Subtotal</th>
+                        <td class="text-end">₹@Model.SubTotal.ToString("N2")</td>
+                    </tr>
+
+                    <tr>
+                        <th>Discount</th>
+                        <td class="text-end">₹@Model.DiscountAmount.ToString("N2")</td>
+                    </tr>
+
+                    <tr>
+                        <th>CGST</th>
+                        <td class="text-end">₹@Model.CGSTAmount.ToString("N2")</td>
+                    </tr>
+
+                    <tr>
+                        <th>SGST</th>
+                        <td class="text-end">₹@Model.SGSTAmount.ToString("N2")</td>
+                    </tr>
+
+                    <tr>
+                        <th>IGST</th>
+                        <td class="text-end">₹@Model.IGSTAmount.ToString("N2")</td>
+                    </tr>
+
+                    <tr class="grand-total-row">
+                        <th>GRAND TOTAL</th>
+                        <th class="text-end">₹@Model.GrandTotal.ToString("N2")</th>
+                    </tr>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- PAYMENT STATUS -->
+        <div class="payment-box">
+            <strong>Payment Status:</strong>
+            @Model.PaymentStatus
+        </div>
+
+        <!-- TERMS -->
+        @if (!string.IsNullOrWhiteSpace(company?.TermsAndConditions))
+        {
+            <div class="terms-section mt-4">
+                <h6 class="fw-bold">Terms & Conditions</h6>
+                <p class="mb-0">@company.TermsAndConditions</p>
+            </div>
+        }
+
+        <!-- ACTUAL STAMP AND SIGNATURE -->
+        @if (!string.IsNullOrWhiteSpace(company?.StampPath) ||
+                !string.IsNullOrWhiteSpace(company?.SignaturePath))
+        {
+            <div class="row signature-section mt-5">
+
+                <div class="col-6">
+                    @if (!string.IsNullOrWhiteSpace(company?.StampPath))
+                    {
+                        <div class="stamp-area">
+                            <img src="@company.StampPath"
+                                 alt="Company Stamp"
+                                 class="invoice-stamp" />
+                        </div>
+                    }
+                </div>
+
+                <div class="col-6 text-end">
+                    @if (!string.IsNullOrWhiteSpace(company?.SignaturePath))
+                    {
+                        <div class="signature-area">
+                            <img src="@company.SignaturePath"
+                                 alt="Authorized Signature"
+                                 class="invoice-signature" />
+
+                            <div class="signature-line"></div>
+
+                            <p class="fw-bold mb-0">Authorized Signatory</p>
+
+                            @if (!string.IsNullOrWhiteSpace(company?.CompanyName))
+                            {
+                                <small>For @company.CompanyName</small>
+                            }
+                        </div>
+                    }
+                </div>
+
+            </div>
+        }
+
+        <!-- FOOTER -->
+        <div class="invoice-footer">
+            <h5 class="fw-bold">Thank You For Your Business!</h5>
+            <p class="mb-0">This is a computer-generated tax invoice.</p>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .invoice-paper {
+        background: white;
+        padding: 35px;
+        border: 1px solid #ccc;
+        color: #111;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        font-size: 13px;
+    }
+
+    .invoice-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .seller-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .invoice-logo {
+        width: 100px;
+        height: 90px;
+        object-fit: contain;
+    }
+
+    .company-name {
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .invoice-heading {
+        text-align: right;
+    }
+
+        .invoice-heading h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+    .thick-line {
+        border: 0;
+        border-top: 3px solid #111;
+        opacity: 1;
+        margin: 20px 0;
+    }
+
+    .detail-label {
+        color: #666;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .section-heading {
+        background: #eee;
+        border: 1px solid #222;
+        padding: 9px 12px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    .customer-box {
+        border: 1px solid #ccc;
+        padding: 15px;
+    }
+
+    .invoice-table {
+        font-size: 11px;
+    }
+
+        .invoice-table th {
+            background: #eee;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+        .invoice-table td,
+        .invoice-table th {
+            padding: 9px 6px;
+            border-color: #555;
+        }
+
+    .summary-table th {
+        width: 60%;
+    }
+
+    .grand-total-row th {
+        background: #eee;
+        font-size: 15px;
+        border-top: 2px solid #111;
+    }
+
+    .payment-box {
+        border: 1px solid #222;
+        padding: 12px;
+        margin-top: 15px;
+    }
+
+    .terms-section {
+        border-top: 1px solid #aaa;
+        padding-top: 15px;
+        font-size: 12px;
+    }
+
+    .stamp-area {
+        min-height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .invoice-stamp {
+        width: 110px;
+        height: 110px;
+        object-fit: contain;
+    }
+
+    .signature-area {
+        min-height: 110px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .invoice-signature {
+        max-width: 170px;
+        max-height: 70px;
+        object-fit: contain;
+        margin-bottom: 5px;
+    }
+
+    .signature-line {
+        width: 180px;
+        border-bottom: 1px solid #222;
+        margin-bottom: 6px;
+    }
+
+    .invoice-footer {
+        text-align: center;
+        border-top: 2px solid #222;
+        margin-top: 35px;
+        padding-top: 15px;
+    }
+
+    /* A4 PRINT DESIGN */
+    @@media print {
+        @@page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+
+        body {
+            background: white !important;
+            font-size: 10px !important;
+        }
+
+        .no-print,
+        .sidebar,
+        .top-header,
+        footer {
+            display: none !important;
+        }
+
+        .invoice-page {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        .invoice-paper {
+            border: none !important;
+            box-shadow: none !important;
+            padding: 8px !important;
+            font-size: 10px !important;
+        }
+
+        .invoice-header {
+            margin-bottom: 8px !important;
+        }
+
+        .invoice-heading h1 {
+            font-size: 22px !important;
+        }
+
+        .company-name {
+            font-size: 20px !important;
+        }
+
+        .invoice-logo {
+            width: 75px !important;
+            height: 70px !important;
+        }
+
+        .thick-line {
+            margin: 10px 0 !important;
+        }
+
+        .section-heading {
+            padding: 5px 8px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .customer-box {
+            padding: 8px !important;
+            margin-bottom: 10px !important;
+        }
+
+        .invoice-table {
+            font-size: 9px !important;
+        }
+
+            .invoice-table th,
+            .invoice-table td {
+                padding: 5px 3px !important;
+            }
+
+        .summary-table th,
+        .summary-table td {
+            padding: 5px !important;
+        }
+
+        .payment-box {
+            padding: 7px !important;
+            margin-top: 8px !important;
+        }
+
+        .terms-section {
+            margin-top: 10px !important;
+            padding-top: 8px !important;
+        }
+
+        .stamp-area,
+        .signature-area {
+            min-height: 85px !important;
+        }
+
+        .invoice-stamp {
+            width: 78px !important;
+            height: 78px !important;
+        }
+
+        .invoice-signature {
+            max-width: 140px !important;
+            max-height: 55px !important;
+        }
+
+        .signature-line {
+            width: 150px !important;
+        }
+
+        .invoice-footer {
+            margin-top: 15px !important;
+            padding-top: 8px !important;
+        }
+
+        .invoice-paper,
+        .invoice-paper * {
+            page-break-inside: avoid;
+        }
+    }
+</style>

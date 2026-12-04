@@ -1,0 +1,260 @@
+﻿@model TaxInvoiceGenerator.Models.CompanyProfile
+
+@{
+    ViewData["Title"] = "Company Profile";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold" style="color:#172554;">Company Profile</h2>
+        <p class="text-muted">Manage your business details and invoice settings.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form asp-action="Index" method="post" enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <!-- 1. BUSINESS INFORMATION -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white py-3" style="background:#172554;">
+                <h5 class="mb-0">1. Business Information</h5>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="CompanyName" class="form-label fw-semibold">Company / Shop Name *</label>
+                        <input asp-for="CompanyName" class="form-control" placeholder="Enter business name" />
+                        <span asp-validation-for="CompanyName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="BusinessType" class="form-label fw-semibold">Business Type</label>
+                        <select asp-for="BusinessType" class="form-select">
+                            <option value="">Select Business Type</option>
+                            <option>Retailer</option>
+                            <option>Wholesaler</option>
+                            <option>Manufacturer</option>
+                            <option>Service Provider</option>
+                            <option>Distributor</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ContactPersonName" class="form-label fw-semibold">Contact Person Name</label>
+                        <input asp-for="ContactPersonName" class="form-control" placeholder="Owner / Contact person" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Company Logo</label>
+                        <input type="file" name="LogoFile" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+
+                        @if (!string.IsNullOrEmpty(Model.LogoPath))
+                        {
+                            <div class="mt-3">
+                                <img src="@Model.LogoPath" alt="Company Logo"
+                                     style="width:120px;height:90px;object-fit:contain;border:1px solid #ddd;padding:5px;border-radius:6px;" />
+                                <p class="text-muted small mt-1">Current Company Logo</p>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CONTACT INFORMATION -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white py-3" style="background:#172554;">
+                <h5 class="mb-0">2. Contact Information</h5>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label fw-semibold">Mobile Number *</label>
+                        <input asp-for="Phone" class="form-control" placeholder="Enter mobile number" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="AlternatePhone" class="form-label fw-semibold">Alternate Mobile</label>
+                        <input asp-for="AlternatePhone" class="form-control" placeholder="Optional" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-semibold">Business Email</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="business@example.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="City" class="form-label fw-semibold">City *</label>
+                        <input asp-for="City" class="form-control" placeholder="Enter city" />
+                        <span asp-validation-for="City" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label asp-for="Address" class="form-label fw-semibold">Complete Business Address *</label>
+                        <textarea asp-for="Address" class="form-control" rows="3"
+                                  placeholder="Shop / Office address"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="State" class="form-label fw-semibold">State *</label>
+                        <input asp-for="State" class="form-control" placeholder="Enter state" />
+                        <span asp-validation-for="State" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PINCode" class="form-label fw-semibold">PIN Code</label>
+                        <input asp-for="PINCode" class="form-control" maxlength="10" placeholder="Enter PIN code" />
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. TAX INFORMATION -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white py-3" style="background:#172554;">
+                <h5 class="mb-0">3. Tax & Registration Details</h5>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="GSTIN" class="form-label fw-semibold">GSTIN</label>
+                        <input asp-for="GSTIN" class="form-control text-uppercase"
+                               maxlength="15" placeholder="Enter GSTIN" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PANNumber" class="form-label fw-semibold">PAN Number</label>
+                        <input asp-for="PANNumber" class="form-control text-uppercase"
+                               maxlength="10" placeholder="Enter PAN number" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="StateCode" class="form-label fw-semibold">State Code</label>
+                        <input asp-for="StateCode" class="form-control" maxlength="5"
+                               placeholder="Enter state code" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="RegistrationNumber" class="form-label fw-semibold">Business Registration Number</label>
+                        <input asp-for="RegistrationNumber" class="form-control" placeholder="Optional" />
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. BANK DETAILS -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white py-3" style="background:#172554;">
+                <h5 class="mb-0">4. Bank Details</h5>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label asp-for="BankName" class="form-label fw-semibold">Bank Name</label>
+                        <input asp-for="BankName" class="form-control" placeholder="Enter bank name" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="AccountNumber" class="form-label fw-semibold">Account Number</label>
+                        <input asp-for="AccountNumber" class="form-control" placeholder="Enter account number" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="IFSCCode" class="form-label fw-semibold">IFSC Code</label>
+                        <input asp-for="IFSCCode" class="form-control text-uppercase" placeholder="Enter IFSC code" />
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. INVOICE BRANDING -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white py-3" style="background:#172554;">
+                <h5 class="mb-0">5. Invoice Branding & Terms</h5>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Company Stamp</label>
+                        <input type="file" name="StampFile" class="form-control"
+                               accept=".jpg,.jpeg,.png,.webp" />
+
+                        @if (!string.IsNullOrEmpty(Model.StampPath))
+                        {
+                            <div class="mt-3">
+                                <img src="@Model.StampPath" alt="Company Stamp"
+                                     style="width:120px;height:90px;object-fit:contain;border:1px solid #ddd;padding:5px;border-radius:6px;" />
+                                <p class="text-muted small mt-1">Current Company Stamp</p>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Authorized Signature</label>
+                        <input type="file" name="SignatureFile" class="form-control"
+                               accept=".jpg,.jpeg,.png,.webp" />
+
+                        @if (!string.IsNullOrEmpty(Model.SignaturePath))
+                        {
+                            <div class="mt-3">
+                                <img src="@Model.SignaturePath" alt="Authorized Signature"
+                                     style="width:120px;height:90px;object-fit:contain;border:1px solid #ddd;padding:5px;border-radius:6px;" />
+                                <p class="text-muted small mt-1">Current Authorized Signature</p>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-md-12">
+                        <label asp-for="TermsAndConditions" class="form-label fw-semibold">Invoice Terms & Conditions</label>
+                        <textarea asp-for="TermsAndConditions" class="form-control"
+                                  rows="4" placeholder="Enter your invoice terms and conditions"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="alert alert-info mt-4 mb-0">
+                    <strong>Note:</strong> Logo, stamp, signature and bank details are optional.
+                    Uploaded images will be displayed here and can be reused on invoices.
+                </div>
+            </div>
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <div class="d-flex justify-content-end mb-4">
+            <button type="submit" class="btn btn-lg text-white px-5"
+                    style="background:#172554;">
+                Save Company Details
+            </button>
+        </div>
+
+    </form>
+
+</div>
